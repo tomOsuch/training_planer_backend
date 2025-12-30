@@ -1,0 +1,23 @@
+# Tylko baza danych dla lokalnego developmentu
+# Aplikacja uruchamiana jest lokalnie z IDE lub mvnw spring-boot:run
+
+services:
+  db:
+    image: postgres:15
+    container_name: training_db_local
+    environment:
+      POSTGRES_DB: training_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db_data_local:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d training_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data_local:
